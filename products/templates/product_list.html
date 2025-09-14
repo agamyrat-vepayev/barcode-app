@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+</head>
+<body>
+    <h1>Products</h1>
+    
+    <form method="get">
+        <input type="text" name="q" placeholder="Search by name or code" value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+    
+    <ul>
+        {% for product in products %}
+            <li>
+                <a href="{% url 'product_detail' product.logicalref %}">
+                    {{ product.name }} - {{ product.code }}
+                </a>
+            </li>
+        {% empty %}
+            <li>No products found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
