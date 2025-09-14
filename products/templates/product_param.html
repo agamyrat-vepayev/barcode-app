@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enter Parameter for {{ product.name }}</title>
+</head>
+<body>
+    <h1>{{ product.name }}</h1>
+    <p>Code: {{ product.code }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <label>Enter Parameter Number:</label>
+        <input type="text" name="number" required>
+        <button type="submit">Go to Details</button>
+    </form>
+
+    <a href="{% url 'product_list' %}">Back to list</a>
+</body>
+</html>

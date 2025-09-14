@@ -7,7 +7,11 @@
     <h1>{{ product.name }}</h1>
     <p>Code: {{ product.code }}</p>
     <p>LogicalRef: {{ product.logicalref }}</p>
-    
+
+    {% if parameter_number %}
+        <p>Parameter: {{ parameter_number }}</p>
+    {% endif %}
+
     <a href="{% url 'product_list' %}">Back to list</a>
 </body>
 </html>

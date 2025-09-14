@@ -5,22 +5,30 @@
 </head>
 <body>
     <h1>Products</h1>
-    
-    <form method="get">
-        <input type="text" name="q" placeholder="Search by name or code" value="{{ query }}">
+
+    <form method="get" style="margin-bottom:20px;">
+        <input type="text" name="name" placeholder="Search by product name" value="{{ name_query }}">
         <button type="submit">Search</button>
     </form>
-    
-    <ul>
-        {% for product in products %}
-            <li>
-                <a href="{% url 'product_detail' product.logicalref %}">
-                    {{ product.name }} - {{ product.code }}
-                </a>
-            </li>
-        {% empty %}
-            <li>No products found.</li>
-        {% endfor %}
-    </ul>
+
+    <form method="get">
+        <input type="text" name="barcode" placeholder="Search by barcode" value="{{ barcode_query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if products %}
+        <h2>Products List:</h2>
+        <ul>
+            {% for p in products %}
+                <li>
+                    <a href="{% url 'product_parameter' p.logicalref %}">
+                        {{ p.name }} - {{ p.code }}
+                    </a>
+                </li>
+            {% empty %}
+                <li>No products found.</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
 </body>
 </html>
