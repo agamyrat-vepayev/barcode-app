@@ -2,6 +2,11 @@
 <html>
 <head>
     <title>Products</title>
+    <style>
+        .messages .error { color: red; font-weight: bold; }
+        .messages .warning { color: orange; }
+        .messages .success { color: green; }
+    </style>
 </head>
 <body>
     <h1>Products</h1>
@@ -10,18 +15,26 @@
         <input type="text" name="name" placeholder="Search by product name" value="{{ name_query }}">
         <button type="submit">Search</button>
     </form>
-
+    
     <form method="get">
         <input type="text" name="barcode" placeholder="Search by barcode" value="{{ barcode_query }}">
         <button type="submit">Search</button>
     </form>
-
+    
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
     {% if products %}
         <h2>Products List:</h2>
         <ul>
             {% for p in products %}
                 <li>
-                    <a href="{% url 'product_parameter' p.logicalref %}">
+                    <a href="{% url 'product_list' %}?product_logicalref={{ p.logicalref }}">
                         {{ p.name }} - {{ p.code }}
                     </a>
                 </li>
@@ -29,6 +42,20 @@
                 <li>No products found.</li>
             {% endfor %}
         </ul>
+
+    {% else %}
+        {# Check if a name search was explicitly made and yielded no results #}
+        {% if name_query %}
+            <p>No products found matching "{{ name_query }}".</p>
+        {# Check if a barcode query was made (messages handle if not found) #}
+        {% elif barcode_query %}
+            {# Message already handled by `messages` framework for barcode search failures #}
+            <p>Please check the barcode search results above.</p>
+        {% else %}
+            <p>Please use the search bars above to find products.</p>
+        {% endif %}
     {% endif %}
 </body>
 </html>
+
+{% comment %} Corrected version {% endcomment %}
