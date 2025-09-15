@@ -1,22 +1,15 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Enter Parameter for {{ product.name }}</title>
-</head>
-<body>
-    <h1>{{ product.name }}</h1>
-    <p>Code: {{ product.code }}</p>
+<!-- your_app_name/templates/product_param.html -->
 
-    <form method="post">
-        {% csrf_token %}
-        <label>Enter Parameter Number:</label>
-        <input type="text" name="number" required>
-        <button type="submit">Go to Details</button>
-    </form>
+<h3>Enter Parameter for {{ product.name }}</h3>
+<p>Code: {{ product.code }}</p>
 
-    <a href="{% url 'product_list' %}">Back to list</a>
-</body>
-</html>
+{% if error_message %}
+    <p style="color: red;">{{ error_message }}</p>
+{% endif %}
 
-
-{% comment %} Corrected version {% endcomment %}
+<form method="post" action="{% url 'product_parameter' logicalref=product.logicalref %}">
+    {% csrf_token %}
+    <label for="id_number">Enter Parameter Number:</label>
+    <input type="text" id="id_number" name="number" required>
+    <button type="submit">Go to Details</button>
+</form>
